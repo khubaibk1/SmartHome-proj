@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { background, cards, cases, systems, type Detail } from "./content";
 import { useMotion } from "./motion";
 
-const source="https://dribbble.com/shots/27231469-Luxury-Smart-Living-Website-Animation-Experience";
 const chapters=["home","systems",...systems.slice(0,5).map(s=>s.id),"cases","popular","electrical"];
 type Panel = Detail | "about" | "contact" | "showroom" | "menu" | "systems";
 
@@ -164,8 +163,13 @@ export default function Home(){
         </>:panel==="contact"||panel==="about"?<div className="body-copy">
           <small>SMART HOUSE SYSTEMS</small>
           <h2>{panel==="contact"?"Contacts":"Techinhouse"}</h2>
-          <p>{panel==="about"?"A smart living concept by Bproject. One connected home brings together lighting, heating, entertainment and security.":"Contact Bproject, the studio behind Luxury Smart Living, through Dribbble."}</p>
-          <a href={source} target="_blank" rel="noreferrer">Bproject on Dribbble ↗</a>
+          {panel==="about"?<>
+            <p>Techinhouse brings lighting, heating, entertainment and security together. Explore how each system works in a connected home.</p>
+            <button className="dialog-link" onClick={()=>go(1)}>Explore systems →</button>
+          </>:<>
+            <p>Online requests are currently unavailable. Visit the virtual showroom to explore the systems in action.</p>
+            <button className="dialog-link" onClick={()=>show("showroom")}>Visit show room →</button>
+          </>}
         </div>:panel&&<>
           <div className="panel-photo" style={background(panel.id)}/>
           <div className="body-copy"><h2>{panel.name}</h2><p>{panel.copy}</p><button className="dialog-link" onClick={()=>show("contact")}>Send request ↗</button></div>
